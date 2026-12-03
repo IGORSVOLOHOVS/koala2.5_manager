@@ -51,4 +51,10 @@ if(BUILD_TESTING)
         COMMAND python -m pytest tests/test_manual_list.py -q -p no:cacheprovider
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     )
+    # The fake robot behind demo.py answers as koala_robot.c expects.
+    add_test(
+        NAME fake_koala
+        COMMAND python -m pytest tests/test_fake_koala.py -q -p no:cacheprovider
+        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    )
 endif()

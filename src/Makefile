@@ -69,6 +69,10 @@ uninstall:
 	@rm -rf ${INSTALL_PATH}/include/koala
 	@echo "${INSTALL_PATH}/include/koala uninstalled!"
 
+# A build anyone can make without sudo: ../build-user-gcc/lib/libkoala.so, which demo.py loads.
+user:
+	$(MAKE) all LIBNAME=libkoala LIBVER=1.0 TARGET_SYSTEM=user KOALA_LANGUAGE=gcc
+
 python:
 	@echo "Building ${LIBNAME}.so"
 	@mkdir -p ${BUILD}/lib
@@ -86,7 +90,7 @@ depend:
 	@echo "Building $@"
 	@$(KOALA_LANGUAGE) -c $(KOALA_FLAGS) $< -o $@
 
-.PHONY: all clean depend docs install uninstall python
+.PHONY: all clean depend docs install uninstall python user
 
 ifeq (.depend,$(wildcard .depend))
 include .depend 

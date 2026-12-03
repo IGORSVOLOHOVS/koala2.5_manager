@@ -38,6 +38,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <errno.h>
 
 /* ---- Private Constants and Types -------------------------------------- */
@@ -70,8 +71,13 @@ int koala_robot_init( void )
   char version;
   int rc;
 
+	// KOALA_PORT names another device (a pty from tests/fake_koala.py, say); unset, it is the robot's port
+	const char *port=getenv("KOALA_PORT");
+	if (port==NULL || port[0]==0)
+		port=KOALA_SERIAL_PORT_NAME;
+
 	// open serial port port for communicating with the robot
-	if ((koala_rs232=koala_rs232_open(KOALA_SERIAL_PORT_NAME,KOALA_SERIAL_PORT_BAUDRATE))== NULL)
+	if ((koala_rs232=koala_rs232_open(port,KOALA_SERIAL_PORT_BAUDRATE))== NULL)
 	{
 		  //printf("\n  libkoala ERROR: could not open serial port!\n\n");
 			return -1;
