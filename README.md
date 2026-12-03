@@ -11,6 +11,25 @@
 - `projects/k_us_sensor_off.sh`: switches the ultrasonic sensors off by sending `C,0,0` to `/dev/ttyS1`; `projects/README/k_us_sensor_off.md` describes it.
 - `src/`: K-Team's Koala library, which talks to the robot over the serial port `/dev/ttyS1`, its `Makefile`, its Doxygen settings, and `koala.py`, a `ctypes` wrapper over `libkoala.so`.
 
+## Try it without keys / hardware
+
+`tests/fake_koala.py` stands in for the robot: it answers the serial commands of
+`src/koala_robot.c` with recorded, synthetic lines. No robot, no `sudo`, no key.
+
+```bash
+make -C src user && python3 demo.py   # Linux: builds build-user-gcc/lib/libkoala.so, drives it over a pty
+```
+
+```powershell
+python demo.py                        # Windows: the same frames, answered in-process (no library)
+```
+
+It prints the `rc` of each call, the motor speeds (`left=120 right=-80`) and the nine
+ultrasonic sensors. Two variables point the library elsewhere, and without them nothing
+changes: `KOALA_PORT` replaces `/dev/ttyS1`, `KOALA_LIB` replaces `/lib/libkoala.so`.
+`python3 tests/fake_koala.py` alone opens a pty and prints the `KOALA_PORT` to use with
+your own program.
+
 ## Requirements
 
 - Bash

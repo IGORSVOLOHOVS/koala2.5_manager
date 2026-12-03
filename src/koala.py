@@ -5,7 +5,8 @@ from ctypes import Structure, c_char, c_int, c_double, c_void_p, POINTER, byref
 import time
 
 # Загрузка библиотеки koala.so
-koala_lib = ctypes.CDLL("/lib/libkoala.so")
+# KOALA_LIB names another build of it (src/Makefile user, say); unset, it is the installed one
+koala_lib = ctypes.CDLL(os.environ.get("KOALA_LIB", "/lib/libkoala.so"))
 
 # Константы для порта и скорости для последовательной связи
 KOALA_SERIAL_PORT_NAME = ctypes.c_char_p(b"/dev/ttyS1")
